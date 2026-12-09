@@ -77,7 +77,27 @@
   <p class="pie">La información la publica y actualiza cada institución. Si algo no se ve acá, tocá "Abrir en su sitio". 💙</p>
 
 <script>
-  // ✏️ TELÉFONOS: agregá o sacá líneas. urgente:true los pinta en rosa.
+  
+  // ✏️ INSTITUCIONES: una línea por lugar.
+  //   nombre: cómo se llama · url: enlace https de SU página de actividades · nota: frase corta (opcional)
+  // Para agregar otra, copiá una línea completa y cambiá los datos. Siempre con coma al final.
+  const INSTITUCIONES = [
+   { nombre: "Biblioteca Popular Tristan Suarez", url: "https://https://rincondecalma.github.io/melodiasqueabrazan/",
+      nota: "grilla oficial de actividades" },
+ 
+    { nombre: "Estaciones Saludables Parque Rivadavia", url: "https://cdn2.buenosaires.gob.ar/vicejefatura/estaciones-saludables/Grillas_Parque%20Rivadavia.jpg",
+      nota: "grilla oficial de actividades" },
+ 
+     { nombre: "Estaciones Saludables Parque Chacabuco", url: "https://cdn2.buenosaires.gob.ar/vicejefatura/estaciones-saludables/Grillas_Parque%20Chacabuco.jpg",
+      nota: "grilla oficial de actividades" },
+ 
+    { nombre: "Estaciones Saludables Plaza Almagro", url: "https://cdn2.buenosaires.gob.ar/vicejefatura/estaciones-saludables/Grillas_Plaza%20Almagro.jpg",
+      nota: "grilla oficial de actividades" },
+  
+  { nombre: "Estaciones Saludables Plaza Flores", url: "https://cdn2.buenosaires.gob.ar/vicejefatura/estaciones-saludables/Grillas_Plaza%20Flores.jpg",
+      nota: "grilla oficial de actividades" },
+  ];
+        // ✏️ TELÉFONOS: agregá o sacá líneas. urgente:true los pinta en rosa.
   const TELEFONOS = [
     { num: "107", nombre: "SAME", nota: "Emergencias médicas · 24 hs", urgente: true },
     { num: "911", nombre: "Policía", nota: "Emergencias", urgente: true },
@@ -87,15 +107,11 @@
     { num: "147", nombre: "Atención Ciudadana", nota: "Lun a vie 7 a 21 · sáb 8 a 14" },
     { num: "102", nombre: "Niñez y adolescencia", nota: "Consultas y denuncias · 24 hs" },
     { num: "103", nombre: "Defensa Civil", nota: "Emergencias · 24 hs" },
+    { num: "137", nombre: "Violencia Familiar", nota: "Emergencias · 24 hs" },
+
   ];
 
-  // ✏️ INSTITUCIONES: una línea por lugar.
-  //   nombre: cómo se llama · url: enlace https de SU página de actividades · nota: frase corta (opcional)
-  // Para agregar otra, copiá una línea completa y cambiá los datos. Siempre con coma al final.
-  const INSTITUCIONES = [
-    { nombre: "Estaciones Saludables", url: "https://buenosaires.gob.ar/vicejefatura/bienestar-integral/grilla-de-actividades",
-      nota: "Actividad física, talleres y más en plazas y parques de la Ciudad. Los días y horarios pueden cambiar en verano: confirmalos en la grilla oficial." },
-  ];
+  
 
   // --- de acá para abajo no hace falta tocar nada ---
   const telGrid = document.getElementById("telGrid");
