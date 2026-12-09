@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Lilita+One&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root { --papel:#fffdf8; --tinta:#1b1b1b; --celeste:#2fa8d8; --rosa:#ef6f8f;
-          --lila:#b79af0; --amarillo:#f6e27a; --naranja:#f5a53b; }
+          --lila:#b79af0; --amarillo:#f6e27a; --naranja:#f5a53b; --wa:#25D366; }
   * { box-sizing:border-box; }
   html { color-scheme:light; }
   body { margin:0; background:var(--papel); color:var(--tinta); font-family:'Open Sans', Arial, sans-serif;
@@ -23,7 +23,7 @@
   .franja span { flex:1; }
   .intro { max-width:36ch; margin:0; line-height:1.5; }
 
-  /* ---------- INSTITUCIONES (ahora arriba) ---------- */
+  /* ---------- INSTITUCIONES ---------- */
   #lista { width:100%; max-width:560px; display:flex; flex-direction:column; gap:14px; text-align:left; }
   details { background:#fff; border:3px solid var(--tinta); border-radius:18px; box-shadow:5px 5px 0 var(--lila); overflow:hidden; }
   details:nth-child(4n+2) { box-shadow:5px 5px 0 var(--amarillo); }
@@ -52,7 +52,15 @@
   iframe { width:100%; height:clamp(320px, 60vh, 560px); border:2px solid var(--tinta);
            border-radius:12px; background:#f4f1ea; display:block; }
 
-  /* ---------- TELÉFONOS (más chicos y abajo) ---------- */
+  /* ---------- TARJETA WHATSAPP ---------- */
+  .wa-card { border:2px solid var(--tinta); border-radius:14px; padding:14px;
+             background:#e7ffdb; display:flex; flex-direction:column; gap:8px; align-items:flex-start; }
+  .wa-card .wa-titulo { margin:0; font-family:'Lilita One', sans-serif; font-size:1.1rem; display:flex; align-items:center; gap:6px; }
+  .wa-card .wa-texto { margin:0; font-size:.9rem; opacity:.9; }
+  .wa-card a.abrir { background:var(--wa); }
+  .wa-card a.abrir:hover { filter:brightness(.95); }
+
+  /* ---------- TELÉFONOS ---------- */
   .tels { width:100%; max-width:560px; background:#fff; border:3px solid var(--tinta); border-radius:16px;
           box-shadow:4px 4px 0 var(--celeste); padding:12px 12px 10px; text-align:left; }
   .tels h2 { margin:0 0 2px; font-family:'Lilita One', sans-serif; font-size:1.05rem; }
@@ -95,23 +103,33 @@
 
 <script>
   // ✏️ INSTITUCIONES: una línea por lugar.
-  //   nombre: cómo se llama · url: enlace https de SU página o imagen de actividades · nota: frase corta (opcional)
-  //   ajustar: false  → muestra el iframe a ancho normal (por si la página ya es responsive)
+  //   nombre: cómo se llama · url: enlace https de SU página, imagen o canal · nota: frase corta (opcional)
+  //   tipo: "whatsapp" para canales de WhatsApp · ajustar:false para que el iframe no se escale
   const INSTITUCIONES = [
-    { nombre: "Biblioteca Popular Tristán Suárez", url: "https://rincondecalma.github.io/melodiasqueabrazan/",
+    { nombre: "Biblioteca Popular Tristán Suárez",
+      url: "https://rincondecalma.github.io/melodiasqueabrazan/",
       nota: "Grilla oficial de actividades" },
 
-    { nombre: "Estaciones Saludables Parque Rivadavia", url: "https://cdn2.buenosaires.gob.ar/vicejefatura/estaciones-saludables/Grillas_Parque%20Rivadavia.jpg",
+    { nombre: "Estaciones Saludables Parque Rivadavia",
+      url: "https://cdn2.buenosaires.gob.ar/vicejefatura/estaciones-saludables/Grillas_Parque%20Rivadavia.jpg",
       nota: "Grilla oficial de actividades" },
 
-    { nombre: "Estaciones Saludables Parque Chacabuco", url: "https://cdn2.buenosaires.gob.ar/vicejefatura/estaciones-saludables/Grillas_Parque%20Chacabuco.jpg",
+    { nombre: "Estaciones Saludables Parque Chacabuco",
+      url: "https://cdn2.buenosaires.gob.ar/vicejefatura/estaciones-saludables/Grillas_Parque%20Chacabuco.jpg",
       nota: "Grilla oficial de actividades" },
 
-    { nombre: "Estaciones Saludables Plaza Almagro", url: "https://cdn2.buenosaires.gob.ar/vicejefatura/estaciones-saludables/Grillas_Plaza%20Almagro.jpg",
+    { nombre: "Estaciones Saludables Plaza Almagro",
+      url: "https://cdn2.buenosaires.gob.ar/vicejefatura/estaciones-saludables/Grillas_Plaza%20Almagro.jpg",
       nota: "Grilla oficial de actividades" },
 
-    { nombre: "Estaciones Saludables Plaza Flores", url: "https://cdn2.buenosaires.gob.ar/vicejefatura/estaciones-saludables/Grillas_Plaza%20Flores.jpg",
+    { nombre: "Estaciones Saludables Plaza Flores",
+      url: "https://cdn2.buenosaires.gob.ar/vicejefatura/estaciones-saludables/Grillas_Plaza%20Flores.jpg",
       nota: "Grilla oficial de actividades" },
+
+    { nombre: "Canal de WhatsApp · Corazón de la Ciudad",
+      url: "https://whatsapp.com/channel/0029VbDlilY2ZjCsJjJ53X3S",
+      nota: "Novedades y actividades del barrio",
+      tipo: "whatsapp" },
   ];
 
   // ✏️ TELÉFONOS: agregá o sacá líneas. urgente:true los pinta en rosa.
@@ -130,10 +148,11 @@
   // --- de acá para abajo no hace falta tocar nada ---
   const ES_IMAGEN = /\.(jpe?g|png|webp|gif|avif|svg)$/i;
 
-  // Ancho "de escritorio" que simulamos dentro del iframe y alto que le damos.
+  // Ancho y alto "virtuales" que simulamos dentro del iframe.
   const VIRTUAL_W = 760;
   const VIRTUAL_H = 1100;
 
+  // ---------- TELÉFONOS ----------
   const telGrid = document.getElementById("telGrid");
   TELEFONOS.forEach((t) => {
     if (!/^[0-9]{3,12}$/.test(t.num)) return;
@@ -147,7 +166,7 @@
     telGrid.appendChild(a);
   });
 
-  // Imagen: se estira/encoge al ancho disponible
+  // ---------- IMAGEN ----------
   function montarImagen(contenedor, src, nombre) {
     const enlace = document.createElement("a");
     enlace.className = "marco";
@@ -169,7 +188,7 @@
     contenedor.appendChild(enlace);
   }
 
-  // Página web: se renderiza a 760px de ancho y se escala para entrar en la tarjeta
+  // ---------- IFRAME ----------
   function montarIframe(contenedor, src, nombre, ajustar) {
     const caja = document.createElement("div");
     if (!ajustar) {
@@ -208,6 +227,33 @@
     if (window.ResizeObserver) new ResizeObserver(ajustarMedida).observe(caja);
   }
 
+  // ---------- WHATSAPP ----------
+  function montarWhatsApp(contenedor, src, nombre) {
+    const caja = document.createElement("div");
+    caja.className = "wa-card";
+
+    const titulo = document.createElement("p");
+    titulo.className = "wa-titulo";
+    titulo.textContent = "💬 Canal de WhatsApp";
+
+    const texto = document.createElement("p");
+    texto.className = "wa-texto";
+    texto.textContent = nombre;
+
+    const a = document.createElement("a");
+    a.className = "abrir";
+    a.href = src;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.textContent = "Abrir canal en WhatsApp ↗";
+
+    caja.appendChild(titulo);
+    caja.appendChild(texto);
+    caja.appendChild(a);
+    contenedor.appendChild(caja);
+  }
+
+  // ---------- LISTA ----------
   const lista = document.getElementById("lista");
   let cargadas = 0;
 
@@ -232,13 +278,16 @@
     const cont = document.createElement("div");
     cuerpo.appendChild(cont);
 
+    const esWhatsApp = inst.tipo === "whatsapp";
     const esImagen = ES_IMAGEN.test(url.pathname);
 
     const aviso = document.createElement("p");
     aviso.className = "aviso";
-    aviso.textContent = esImagen
-      ? "Tocá la imagen para verla en grande."
-      : "¿No se ve? Algunas páginas no permiten mostrarse acá.";
+    aviso.textContent = esWhatsApp
+      ? "El canal se abre en la app de WhatsApp o en el navegador."
+      : esImagen
+        ? "Tocá la imagen para verla en grande."
+        : "¿No se ve? Algunas páginas no permiten mostrarse acá.";
     cuerpo.appendChild(aviso);
 
     const a = document.createElement("a");
@@ -254,7 +303,8 @@
     det.addEventListener("toggle", () => {
       if (!det.open || montado) return;
       montado = true;
-      if (esImagen) montarImagen(cont, url.href, inst.nombre);
+      if (esWhatsApp) montarWhatsApp(cont, url.href, inst.nombre);
+      else if (esImagen) montarImagen(cont, url.href, inst.nombre);
       else montarIframe(cont, url.href, inst.nombre, inst.ajustar !== false);
     });
 
@@ -269,4 +319,4 @@
   }
 </script>
 </body>
-</html>
+                                                                                                                               </html>
