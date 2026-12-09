@@ -22,35 +22,51 @@
   .franja { display:flex; width:100%; max-width:560px; height:8px; border-radius:99px; overflow:hidden; }
   .franja span { flex:1; }
   .intro { max-width:36ch; margin:0; line-height:1.5; }
+
+  /* ---------- INSTITUCIONES (ahora arriba) ---------- */
   #lista { width:100%; max-width:560px; display:flex; flex-direction:column; gap:14px; text-align:left; }
   details { background:#fff; border:3px solid var(--tinta); border-radius:18px; box-shadow:5px 5px 0 var(--lila); overflow:hidden; }
   details:nth-child(4n+2) { box-shadow:5px 5px 0 var(--amarillo); }
   details:nth-child(4n+3) { box-shadow:5px 5px 0 var(--naranja); }
   details:nth-child(4n+4) { box-shadow:5px 5px 0 var(--rosa); }
-  summary { cursor:pointer; padding:14px 16px; font-family:'Lilita One', sans-serif; font-size:1.2rem; list-style:none;
+  summary { cursor:pointer; padding:14px 16px; font-family:'Lilita One', sans-serif; font-size:1.15rem; list-style:none;
             display:flex; justify-content:space-between; align-items:center; gap:10px; }
   summary::-webkit-details-marker { display:none; }
   summary::after { content:"＋"; color:var(--celeste); }
   details[open] summary::after { content:"－"; }
   .cuerpo { padding:0 14px 14px; display:flex; flex-direction:column; gap:10px; }
   .nota { margin:0; font-size:.9rem; }
-  iframe { width:100%; height:520px; border:2px solid var(--tinta); border-radius:12px; background:#f4f1ea; }
   .aviso { font-size:.8rem; margin:0; opacity:.85; }
   a.abrir { align-self:flex-start; background:var(--celeste); color:#fff; text-decoration:none; font-weight:600;
             padding:10px 18px; border-radius:99px; font-size:.95rem; }
-  .tels { width:100%; max-width:560px; background:#fff; border:3px solid var(--tinta); border-radius:18px;
-          box-shadow:5px 5px 0 var(--celeste); padding:16px 14px; text-align:left; }
-  .tels h2 { margin:0 0 4px; font-family:'Lilita One', sans-serif; font-size:1.25rem; }
-  .tels .sub { margin:0 0 12px; font-size:.85rem; opacity:.85; }
-  .tel-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-  a.tel { display:flex; flex-direction:column; gap:2px; text-decoration:none; color:var(--tinta);
-          background:var(--papel); border:2px solid var(--tinta); border-radius:14px; padding:10px 12px; }
+
+  /* --- contenido embebido que se adapta al ancho de la tarjeta --- */
+  .marco { display:block; width:100%; border:2px solid var(--tinta); border-radius:12px;
+           overflow:hidden; background:#f4f1ea; }
+  .marco img { display:block; width:100%; height:auto; }
+
+  .marco-fit { position:relative; width:100%; border:2px solid var(--tinta); border-radius:12px;
+               overflow:hidden; background:#f4f1ea; }
+  .marco-fit iframe { position:absolute; top:0; left:0; margin:0; border:0; border-radius:0;
+                      background:#f4f1ea; transform-origin:top left; }
+  iframe { width:100%; height:clamp(320px, 60vh, 560px); border:2px solid var(--tinta);
+           border-radius:12px; background:#f4f1ea; display:block; }
+
+  /* ---------- TELÉFONOS (más chicos y abajo) ---------- */
+  .tels { width:100%; max-width:560px; background:#fff; border:3px solid var(--tinta); border-radius:16px;
+          box-shadow:4px 4px 0 var(--celeste); padding:12px 12px 10px; text-align:left; }
+  .tels h2 { margin:0 0 2px; font-family:'Lilita One', sans-serif; font-size:1.05rem; }
+  .tels .sub { margin:0 0 10px; font-size:.75rem; opacity:.85; }
+  .tel-grid { display:grid; grid-template-columns:1fr 1fr; gap:7px; }
+  a.tel { display:flex; flex-direction:column; gap:1px; text-decoration:none; color:var(--tinta);
+          background:var(--papel); border:2px solid var(--tinta); border-radius:10px; padding:6px 9px; }
   a.tel.urgente { background:#ffe3ea; }
-  a.tel b { font-family:'Anton', Impact, sans-serif; font-size:1.7rem; line-height:1; letter-spacing:.02em; }
-  a.tel span { font-size:.85rem; line-height:1.25; }
-  a.tel small { font-size:.75rem; opacity:.8; }
-  .tels .fuente { margin:10px 0 0; font-size:.75rem; opacity:.8; }
+  a.tel b { font-family:'Anton', Impact, sans-serif; font-size:1.15rem; line-height:1; letter-spacing:.02em; }
+  a.tel span { font-size:.74rem; line-height:1.2; }
+  a.tel small { font-size:.64rem; line-height:1.2; opacity:.8; }
+  .tels .fuente { margin:8px 0 0; font-size:.68rem; opacity:.8; }
   .tels .fuente a { color:var(--tinta); }
+
   .pie { font-size:.8rem; max-width:40ch; opacity:.8; margin:6px 0 0; }
   .vacio { padding:20px; font-size:.95rem; }
 </style>
@@ -63,6 +79,11 @@
     <span style="background:var(--amarillo)"></span><span style="background:var(--lila)"></span>
     <span style="background:var(--naranja)"></span><span style="background:var(--rosa)"></span>
   </div>
+
+  <p class="intro">Elegí una institución y mirá su grilla de actividades acá mismo, sin salir de la página. 💙</p>
+
+  <div id="lista"></div>
+
   <section class="tels" id="tels">
     <h2>📞 Teléfonos útiles</h2>
     <p class="sub">Tocá un número y se abre el teléfono para llamar.</p>
@@ -70,34 +91,30 @@
     <p class="fuente">Fuente: <a href="https://buenosaires.gob.ar/telefonos-utiles" target="_blank" rel="noopener noreferrer">Gobierno de la Ciudad · Teléfonos útiles</a> (revisados en diciembre de 2026).</p>
   </section>
 
-  <p class="intro">Las actividades de cada lugar, directo de sus propias páginas. Tocá una institución para ver su agenda.</p>
-
-  <div id="lista"></div>
-
-  <p class="pie">La información la publica y actualiza cada institución. Si algo no se ve acá, tocá "Abrir en su sitio". 💙</p>
+  <p class="pie">La información la publica y actualiza cada institución. Si algo no se ve bien acá, tocá "Abrir en su sitio".</p>
 
 <script>
-  
   // ✏️ INSTITUCIONES: una línea por lugar.
-  //   nombre: cómo se llama · url: enlace https de SU página de actividades · nota: frase corta (opcional)
-  // Para agregar otra, copiá una línea completa y cambiá los datos. Siempre con coma al final.
+  //   nombre: cómo se llama · url: enlace https de SU página o imagen de actividades · nota: frase corta (opcional)
+  //   ajustar: false  → muestra el iframe a ancho normal (por si la página ya es responsive)
   const INSTITUCIONES = [
-   { nombre: "Biblioteca Popular Tristan Suarez", url: "https://https://rincondecalma.github.io/melodiasqueabrazan/",
-      nota: "grilla oficial de actividades" },
- 
+    { nombre: "Biblioteca Popular Tristán Suárez", url: "https://rincondecalma.github.io/melodiasqueabrazan/",
+      nota: "Grilla oficial de actividades" },
+
     { nombre: "Estaciones Saludables Parque Rivadavia", url: "https://cdn2.buenosaires.gob.ar/vicejefatura/estaciones-saludables/Grillas_Parque%20Rivadavia.jpg",
-      nota: "grilla oficial de actividades" },
- 
-     { nombre: "Estaciones Saludables Parque Chacabuco", url: "https://cdn2.buenosaires.gob.ar/vicejefatura/estaciones-saludables/Grillas_Parque%20Chacabuco.jpg",
-      nota: "grilla oficial de actividades" },
- 
+      nota: "Grilla oficial de actividades" },
+
+    { nombre: "Estaciones Saludables Parque Chacabuco", url: "https://cdn2.buenosaires.gob.ar/vicejefatura/estaciones-saludables/Grillas_Parque%20Chacabuco.jpg",
+      nota: "Grilla oficial de actividades" },
+
     { nombre: "Estaciones Saludables Plaza Almagro", url: "https://cdn2.buenosaires.gob.ar/vicejefatura/estaciones-saludables/Grillas_Plaza%20Almagro.jpg",
-      nota: "grilla oficial de actividades" },
-  
-  { nombre: "Estaciones Saludables Plaza Flores", url: "https://cdn2.buenosaires.gob.ar/vicejefatura/estaciones-saludables/Grillas_Plaza%20Flores.jpg",
-      nota: "grilla oficial de actividades" },
+      nota: "Grilla oficial de actividades" },
+
+    { nombre: "Estaciones Saludables Plaza Flores", url: "https://cdn2.buenosaires.gob.ar/vicejefatura/estaciones-saludables/Grillas_Plaza%20Flores.jpg",
+      nota: "Grilla oficial de actividades" },
   ];
-        // ✏️ TELÉFONOS: agregá o sacá líneas. urgente:true los pinta en rosa.
+
+  // ✏️ TELÉFONOS: agregá o sacá líneas. urgente:true los pinta en rosa.
   const TELEFONOS = [
     { num: "107", nombre: "SAME", nota: "Emergencias médicas · 24 hs", urgente: true },
     { num: "911", nombre: "Policía", nota: "Emergencias", urgente: true },
@@ -108,12 +125,15 @@
     { num: "102", nombre: "Niñez y adolescencia", nota: "Consultas y denuncias · 24 hs" },
     { num: "103", nombre: "Defensa Civil", nota: "Emergencias · 24 hs" },
     { num: "137", nombre: "Violencia Familiar", nota: "Emergencias · 24 hs" },
-
   ];
 
-  
-
   // --- de acá para abajo no hace falta tocar nada ---
+  const ES_IMAGEN = /\.(jpe?g|png|webp|gif|avif|svg)$/i;
+
+  // Ancho "de escritorio" que simulamos dentro del iframe y alto que le damos.
+  const VIRTUAL_W = 760;
+  const VIRTUAL_H = 1100;
+
   const telGrid = document.getElementById("telGrid");
   TELEFONOS.forEach((t) => {
     if (!/^[0-9]{3,12}$/.test(t.num)) return;
@@ -127,13 +147,74 @@
     telGrid.appendChild(a);
   });
 
+  // Imagen: se estira/encoge al ancho disponible
+  function montarImagen(contenedor, src, nombre) {
+    const enlace = document.createElement("a");
+    enlace.className = "marco";
+    enlace.href = src;
+    enlace.target = "_blank";
+    enlace.rel = "noopener noreferrer";
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = "Grilla de actividades de " + nombre;
+    img.loading = "lazy";
+    img.addEventListener("error", () => {
+      enlace.remove();
+      const p = document.createElement("p");
+      p.className = "aviso";
+      p.textContent = "No pudimos mostrar la grilla acá. Tocá “Abrir en su sitio”.";
+      contenedor.appendChild(p);
+    });
+    enlace.appendChild(img);
+    contenedor.appendChild(enlace);
+  }
+
+  // Página web: se renderiza a 760px de ancho y se escala para entrar en la tarjeta
+  function montarIframe(contenedor, src, nombre, ajustar) {
+    const caja = document.createElement("div");
+    if (!ajustar) {
+      const marco = document.createElement("iframe");
+      marco.title = "Actividades de " + nombre;
+      marco.src = src;
+      marco.loading = "lazy";
+      marco.referrerPolicy = "no-referrer";
+      marco.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-popups");
+      caja.appendChild(marco);
+      contenedor.appendChild(caja);
+      return;
+    }
+
+    caja.className = "marco-fit";
+    const marco = document.createElement("iframe");
+    marco.title = "Actividades de " + nombre;
+    marco.src = src;
+    marco.loading = "lazy";
+    marco.referrerPolicy = "no-referrer";
+    marco.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-popups");
+    caja.appendChild(marco);
+    contenedor.appendChild(caja);
+
+    const ajustarMedida = () => {
+      const ancho = caja.clientWidth || contenedor.clientWidth;
+      if (!ancho) return;
+      const s = ancho / VIRTUAL_W;
+      marco.style.width = VIRTUAL_W + "px";
+      marco.style.height = VIRTUAL_H + "px";
+      marco.style.transform = "scale(" + s + ")";
+      caja.style.height = Math.round(VIRTUAL_H * s) + "px";
+    };
+    ajustarMedida();
+    window.addEventListener("resize", ajustarMedida);
+    if (window.ResizeObserver) new ResizeObserver(ajustarMedida).observe(caja);
+  }
+
   const lista = document.getElementById("lista");
   let cargadas = 0;
 
   INSTITUCIONES.forEach((inst) => {
     let url;
     try { url = new URL(inst.url); } catch (e) { return; }
-    if (url.protocol !== "https:" || url.hostname === "ejemplo.org") return; // solo https; ignora los ejemplos
+    if (url.protocol !== "https:" || url.hostname === "ejemplo.org") return;
 
     const det = document.createElement("details");
     const sum = document.createElement("summary");
@@ -141,29 +222,45 @@
     const cuerpo = document.createElement("div");
     cuerpo.className = "cuerpo";
 
-    if (inst.nota) { const n = document.createElement("p"); n.className = "nota"; n.textContent = inst.nota; cuerpo.appendChild(n); }
+    if (inst.nota) {
+      const n = document.createElement("p");
+      n.className = "nota";
+      n.textContent = inst.nota;
+      cuerpo.appendChild(n);
+    }
 
-    const marco = document.createElement("iframe");
-    marco.title = "Actividades de " + inst.nombre;
-    marco.loading = "lazy";
-    marco.referrerPolicy = "no-referrer";
-    marco.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-popups");
-    cuerpo.appendChild(marco);
+    const cont = document.createElement("div");
+    cuerpo.appendChild(cont);
+
+    const esImagen = ES_IMAGEN.test(url.pathname);
 
     const aviso = document.createElement("p");
     aviso.className = "aviso";
-    aviso.textContent = "¿No se ve? Algunas páginas no permiten mostrarse acá.";
+    aviso.textContent = esImagen
+      ? "Tocá la imagen para verla en grande."
+      : "¿No se ve? Algunas páginas no permiten mostrarse acá.";
     cuerpo.appendChild(aviso);
 
     const a = document.createElement("a");
-    a.className = "abrir"; a.href = url.href; a.target = "_blank"; a.rel = "noopener noreferrer";
+    a.className = "abrir";
+    a.href = url.href;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
     a.textContent = "Abrir en su sitio ↗";
     cuerpo.appendChild(a);
 
-    // Se carga solo al abrir: ahorra datos del celular
-    det.addEventListener("toggle", () => { if (det.open && !marco.src) marco.src = url.href; });
+    // Se carga recién al abrir: ahorra datos del celular
+    let montado = false;
+    det.addEventListener("toggle", () => {
+      if (!det.open || montado) return;
+      montado = true;
+      if (esImagen) montarImagen(cont, url.href, inst.nombre);
+      else montarIframe(cont, url.href, inst.nombre, inst.ajustar !== false);
+    });
 
-    det.appendChild(sum); det.appendChild(cuerpo); lista.appendChild(det);
+    det.appendChild(sum);
+    det.appendChild(cuerpo);
+    lista.appendChild(det);
     cargadas++;
   });
 
